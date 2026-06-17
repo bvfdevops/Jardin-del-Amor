@@ -21,13 +21,13 @@ datos es `js/products.js`. No hay frameworks, librerías ni paso de compilación
 img/condolencia/  · img/chocolates/  · img/peluches/  · img/ramos-eternos/  · img/otros/
                    → fotos de producto del catálogo (.webp)
 
-img/margaritabackground.jpg     → fondo de margaritas de la zona central
-img/roses_lateral.png           → franjas de rosas que recorren los costados
+img/margaritabackground.webp    → fondo de margaritas de la zona central
+img/roses_lateral.webp          → franjas de rosas que recorren los costados
 img/favicon-rosa.png            → icono de la pestaña (favicon)
 img/og-image.jpg                → imagen de vista previa al compartir (Open Graph)
 img/nosotros-floreria.webp      → foto de la sección "Nosotros"
 img/atelier.webp                → foto secundaria de "Nosotros"
-img/*-removebg.png              → 5 fotos sin fondo para la vitrina "Lo más pedido"
+img/*-removebg.webp             → 5 fotos sin fondo para la vitrina "Lo más pedido"
 ```
 
 ## Diseño (tri-zona)

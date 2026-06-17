@@ -131,7 +131,7 @@
     /* fondo de margaritas con velo crema para mantener legibilidad */
     background:
       linear-gradient(rgba(246,239,228,.90), rgba(246,239,228,.93)),
-      url("img/margaritabackground.jpg") center top / cover no-repeat fixed;
+      url("img/margaritabackground.webp") center top / cover no-repeat;
     font-family:'EB Garamond',serif; font-size:1.12rem; line-height:1.7; padding:0 0 20px;
   }
   .site-body .bg-deco svg{color:var(--terra)}
@@ -146,7 +146,7 @@
     z-index:0; pointer-events:none; overflow:hidden}
   .cat-strip{position:absolute; top:0; bottom:0; width:clamp(72px,9vw,132px); opacity:.38;
     filter:blur(1.4px);
-    background:url("img/roses_lateral.png") top center / 100% auto repeat-y}
+    background:url("img/roses_lateral.webp") top center / 100% auto repeat-y}
   .cat-strip.left{left:0;
     -webkit-mask:linear-gradient(90deg,#000 6%,transparent 90%); mask:linear-gradient(90deg,#000 6%,transparent 90%)}
   .cat-strip.right{right:0; transform:scaleX(-1);
@@ -386,6 +386,16 @@
   .ft-col h5{font-family:'Playfair Display',serif; font-weight:500; font-size:1.25rem; color:var(--gold-soft); margin-bottom:16px}
   .ft-col p, .ft-col a{font-size:.96rem; line-height:1.9; color:color-mix(in srgb,var(--cream) 82%,transparent)}
   .ft-col a:hover{color:var(--gold-soft)}
+  /* mapa + botones de "Visítanos" */
+  .ft-map{margin:16px 0 14px; border-radius:14px; overflow:hidden;
+    border:1px solid color-mix(in srgb,var(--gold) 35%,transparent); box-shadow:0 16px 34px -22px rgba(0,0,0,.6)}
+  .ft-map iframe{display:block; width:100%; height:170px; border:0}
+  .ft-go{display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+  .ft-go a{display:inline-flex; align-items:center; gap:7px; padding:9px 16px; border-radius:50px;
+    border:1px solid color-mix(in srgb,var(--gold) 45%,transparent); font-size:.9rem; color:var(--cream);
+    transition:background .2s ease, color .2s ease, border-color .2s ease}
+  .ft-go a:hover{background:var(--gold); color:var(--deep); border-color:var(--gold)}
+  .ft-go a svg{width:16px; height:16px}
   .ft-social{display:flex; justify-content:center; gap:14px; margin-top:8px}
   .ft-social a{width:42px; height:42px; border:1px solid color-mix(in srgb,var(--gold) 45%,transparent); border-radius:50%;
     display:grid; place-items:center; transition:all .25s ease}
@@ -446,7 +456,7 @@
     /* fondo de margaritas con velo crema, igual que el body */
     background:
       linear-gradient(rgba(246,239,228,.90), rgba(246,239,228,.94)),
-      url("img/margaritabackground.jpg") center / cover no-repeat;
+      url("img/margaritabackground.webp") center / cover no-repeat;
     display:grid; grid-template-columns:1.05fr 1fr; box-shadow:0 40px 90px -40px rgba(0,0,0,.6);
     transition:opacity .3s ease, transform .3s ease; font-family:'EB Garamond',serif}
   .pd-modal.open{opacity:1; visibility:visible; transform:translate(-50%,-50%) scale(1)}
@@ -584,7 +594,7 @@
       <!-- Destacado #1 -->
       <article class="top-feat reveal" data-id="img/otros/ramocoquet_70000.webp">
         <span class="ribbon">★ El más pedido</span>
-        <div class="ph"><img src="img/ramocoquet_70000-removebg.png" alt="Ramo Coquette" loading="lazy" decoding="async"></div>
+        <div class="ph"><img src="img/ramocoquet_70000-removebg.webp" alt="Ramo Coquette" loading="lazy" decoding="async"></div>
         <div class="top-feat-info">
           <span class="n">Favorito #1</span>
           <h3>Ramo Coquette</h3>
@@ -596,25 +606,25 @@
       <!-- 2 al 5 -->
       <div class="top-rest">
         <article class="top-item reveal" data-id="img/otros/pinkdeluxe_50000.webp">
-          <div class="ph"><span class="rank">2</span><img src="img/pinkdeluxe_50000-removebg.png" alt="Pink Deluxe" loading="lazy" decoding="async"></div>
+          <div class="ph"><span class="rank">2</span><img src="img/pinkdeluxe_50000-removebg.webp" alt="Pink Deluxe" loading="lazy" decoding="async"></div>
           <h4>Pink Deluxe</h4>
           <div class="price">$50.000</div>
           <button class="top-add" type="button" data-id="img/otros/pinkdeluxe_50000.webp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Agregar</button>
         </article>
         <article class="top-item reveal" data-id="img/ramos-eternos/ramopinklovedeluxe_40000.webp">
-          <div class="ph"><span class="rank">3</span><img src="img/ramopinklovedeluxe_40000-removebg.png" alt="Ramo Pink Love Deluxe" loading="lazy" decoding="async"></div>
+          <div class="ph"><span class="rank">3</span><img src="img/ramopinklovedeluxe_40000-removebg.webp" alt="Ramo Pink Love Deluxe" loading="lazy" decoding="async"></div>
           <h4>Pink Love Deluxe</h4>
           <div class="price">$40.000</div>
           <button class="top-add" type="button" data-id="img/ramos-eternos/ramopinklovedeluxe_40000.webp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Agregar</button>
         </article>
         <article class="top-item reveal" data-id="img/otros/rosasygirasoles_39990.webp">
-          <div class="ph"><span class="rank">4</span><img src="img/rosasygirasoles_39990-removebg.png" alt="Rosas y Girasoles" loading="lazy" decoding="async"></div>
+          <div class="ph"><span class="rank">4</span><img src="img/rosasygirasoles_39990-removebg.webp" alt="Rosas y Girasoles" loading="lazy" decoding="async"></div>
           <h4>Rosas y Girasoles</h4>
           <div class="price">$39.990</div>
           <button class="top-add" type="button" data-id="img/otros/rosasygirasoles_39990.webp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Agregar</button>
         </article>
         <article class="top-item reveal" data-id="img/otros/rosasred_30000.webp">
-          <div class="ph"><span class="rank">5</span><img src="img/rosasred_30000-removebg.png" alt="Rosas Rojas" loading="lazy" decoding="async"></div>
+          <div class="ph"><span class="rank">5</span><img src="img/rosasred_30000-removebg.webp" alt="Rosas Rojas" loading="lazy" decoding="async"></div>
           <h4>Rosas Rojas</h4>
           <div class="price">$30.000</div>
           <button class="top-add" type="button" data-id="img/otros/rosasred_30000.webp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Agregar</button>
@@ -757,6 +767,19 @@
       <h5>Visítanos</h5>
       <p>Pedro Aguirre Cerda 1229<br>La Cisterna, Santiago</p>
       <p>Todos los días<br>9:00 – 22:00 h</p>
+      <div class="ft-map">
+        <iframe title="Mapa · Jardín de Amor" src="https://www.google.com/maps?q=Pedro%20Aguirre%20Cerda%201229%2C%20La%20Cisterna%2C%20Santiago&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="ft-go">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Pedro+Aguirre+Cerda+1229%2C+La+Cisterna%2C+Santiago" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-7.5 7-12a7 7 0 0 0-14 0c0 4.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          Google Maps
+        </a>
+        <a href="https://waze.com/ul?q=Pedro%20Aguirre%20Cerda%201229%2C%20La%20Cisterna%2C%20Santiago&navigate=yes" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11l18-8-8 18-2-8-8-2z" stroke-linejoin="round"/></svg>
+          Waze
+        </a>
+      </div>
     </div>
     <div class="ft-col">
       <h5>Pedidos</h5>

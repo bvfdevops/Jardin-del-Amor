@@ -23,25 +23,25 @@ leen de ahí; ver `js/products.js`.
 
 | Archivo | Dónde aparece |
 |---|---|
-| `margaritabackground.jpg`       | Fondo de margaritas de la zona central |
-| `roses_lateral.png`             | Franjas de rosas en los costados de la página |
+| `margaritabackground.webp`       | Fondo de margaritas de la zona central |
+| `roses_lateral.webp`             | Franjas de rosas en los costados de la página |
 | `favicon-rosa.png`              | Icono de la pestaña (favicon) |
 | `og-image.jpg`                  | Vista previa al compartir (1200×630, Open Graph) |
 | `nosotros-floreria.webp`        | Sección "Nosotros" (imagen principal) |
 | `atelier.webp`                  | Sección "Nosotros" (inset) |
-| `*-removebg.png` (×5)           | Vitrina "Lo más pedido" (fotos sin fondo) |
+| `*-removebg.webp` (×5)           | Vitrina "Lo más pedido" (fotos sin fondo) |
 
-Las 5 `*-removebg.png` son versiones **sin fondo** de productos reales del catálogo
+Las 5 `*-removebg.webp` son versiones **sin fondo** de productos reales del catálogo
 (`ramocoquet`, `pinkdeluxe`, `ramopinklovedeluxe`, `rosasygirasoles`, `rosasred`).
 
 ## Licencias / origen
 
-- **Fotos de producto, tienda y `*-removebg.png`:** se asumen **propias de la florería**
+- **Fotos de producto, tienda y `*-removebg.webp`:** se asumen **propias de la florería**
   (fotos del negocio o cedidas). ✅ OK. Reemplazar cualquier foto de ejemplo que quede
   por la real antes de publicar.
-- **`margaritabackground.jpg`:** descargada de **Unsplash**. ✅ Uso comercial libre,
+- **`margaritabackground.webp`:** descargada de **Unsplash**. ✅ Uso comercial libre,
   sin atribución obligatoria (licencia Unsplash).
-- **`roses_lateral.png`:** **diseño propio** (rosas del diseño anterior recoloreadas a
+- **`roses_lateral.webp`:** **diseño propio** (rosas del diseño anterior recoloreadas a
   rojo). ✅ Material propio.
 - **`favicon-rosa.png` y `og-image.jpg`:** material de marca de la florería. ✅ OK.
 
