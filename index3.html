@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jardín de Amor · Florería artesanal en La Cisterna</title>
+<meta name="description" content="Florería Jardín de Amor · La Cisterna. Flores frescas con despacho el mismo día en Santiago. Pedidos por WhatsApp.">
+
+<!-- Icono de la pestaña (favicon) -->
+<link rel="icon" type="image/png" href="img/favicon-rosa.png">
+<link rel="apple-touch-icon" href="img/favicon-rosa.png">
+<meta name="theme-color" content="#e23e7c">
+
+<!-- Open Graph / Twitter (vista previa al compartir) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jardín de Amor · Florería artesanal en La Cisterna">
+<meta property="og:description" content="Flores frescas con despacho el mismo día en Santiago. Pedidos por WhatsApp.">
+<meta property="og:image" content="img/og-image.jpg">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Fuentes: Poppins (todo) + Dancing Script (acentos femeninos) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* =====================================================================
+     RESET + TOKENS  ·  e-commerce de flores: cálido, femenino, redondeado
+     (acento fucsia/rosa, base blanca, badges y precios destacados)
+     ===================================================================== */
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#ffffff;
+    --rose:#e23e7c;        /* fucsia principal */
+    --rose-dk:#c52d68;
+    --rose-soft:#fff1f6;   /* rosa muy claro (fondos) */
+    --rose-soft2:#ffe2ec;
+    --ink:#34272e;         /* texto principal (ciruela oscuro) */
+    --muted:#8d8086;
+    --line:#f3e3ea;
+    --gold:#e8a93b;        /* estrellas */
+    --wa:#25a35a;          /* verde WhatsApp */
+    --wa-dk:#1d8049;
+    --shadow:0 16px 40px -20px rgba(196,45,104,.35);
+    --shadow-sm:0 8px 20px -12px rgba(196,45,104,.3);
+    --r:18px;              /* radio generoso */
+    --r-sm:12px;
+  }
+  html{scroll-behavior:smooth}
+  body{overflow-x:hidden; background:var(--bg); color:var(--ink);
+    font-family:'Poppins',system-ui,sans-serif; font-size:16px; line-height:1.65; font-weight:400;
+    -webkit-font-smoothing:antialiased}
+  img{display:block; max-width:100%}
+  a{text-decoration:none; color:inherit}
+  button{font:inherit; cursor:pointer; border:none; background:none; color:inherit}
+  ul{list-style:none}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px}
+
+  .script{font-family:'Dancing Script',cursive}
+  .kicker{font-size:.74rem; letter-spacing:.22em; text-transform:uppercase; color:var(--rose); font-weight:700}
+
+  .sec{padding:78px 0}
+  .sec-soft{background:var(--rose-soft)}
+  .sec-head{text-align:center; max-width:680px; margin:0 auto 48px}
+  .sec-head .kicker{display:block; margin-bottom:12px}
+  .sec-head h2{font-weight:700; font-size:clamp(1.9rem,4.6vw,2.9rem); line-height:1.12; letter-spacing:-.01em}
+  .sec-head h2 em{font-family:'Dancing Script',cursive; font-style:normal; font-weight:700; color:var(--rose); font-size:1.18em}
+  .sec-head p{color:var(--muted); margin-top:12px; font-size:1.02rem}
+
+  /* botón base */
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:13px 28px;
+    border-radius:50px; font-weight:600; font-size:.94rem; transition:transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease}
+  .btn svg{width:17px; height:17px}
+  .btn-solid{background:var(--rose); color:#fff; box-shadow:var(--shadow-sm)}
+  .btn-solid:hover{background:var(--rose-dk); transform:translateY(-2px)}
+  .btn-ghost{border:2px solid var(--rose); color:var(--rose); background:#fff}
+  .btn-ghost:hover{background:var(--rose); color:#fff}
+
+  /* =====================================================================
+     BARRA PROMO + HEADER
+     ===================================================================== */
+  .promo{background:var(--rose); color:#fff; text-align:center; font-size:.78rem; font-weight:600;
+    letter-spacing:.04em; padding:8px 16px}
+  .promo b{font-weight:700}
+  .site-header{position:sticky; top:0; z-index:100; background:#fff; border-bottom:1px solid var(--line);
+    box-shadow:0 6px 24px -20px rgba(196,45,104,.4)}
+  .hd-bar{display:flex; align-items:center; gap:24px; height:78px}
+  .hd-logo{display:flex; align-items:center; gap:12px; margin-right:auto}
+  .hd-logo .mark{width:44px; height:44px; color:var(--rose); --logo-center:#fff; flex-shrink:0;
+    background:var(--rose-soft); border-radius:50%; padding:7px}
+  .hd-logo b{font-size:1.22rem; font-weight:700; line-height:1; letter-spacing:-.01em}
+  .hd-logo i{display:block; font-style:normal; font-size:.58rem; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--muted); margin-top:4px; font-weight:600}
+  .hd-nav{display:flex; align-items:center; gap:2px}
+  .hd-nav a{font-size:.85rem; font-weight:600; color:var(--ink); padding:8px 14px; border-radius:50px;
+    transition:color .18s ease, background .18s ease}
+  .hd-nav a:hover{color:var(--rose); background:var(--rose-soft)}
+  .hd-cart{position:relative; display:flex; align-items:center; gap:8px; padding:11px 20px; border-radius:50px;
+    background:var(--rose); color:#fff; font-weight:600; font-size:.86rem; box-shadow:var(--shadow-sm);
+    transition:background .2s ease, transform .2s ease}
+  .hd-cart:hover{background:var(--rose-dk); transform:translateY(-1px)}
+  .hd-cart svg{width:19px; height:19px}
+  .hd-cart .badge{min-width:21px; height:21px; padding:0 5px; border-radius:50px; background:#fff; color:var(--rose);
+    font-size:.7rem; font-weight:700; display:none; align-items:center; justify-content:center}
+  .hd-cart.has .badge{display:flex}
+  .hd-burger{display:none; flex-direction:column; gap:5px; padding:8px}
+  .hd-burger span{display:block; width:22px; height:2px; background:var(--ink); border-radius:2px; transition:transform .25s ease, opacity .2s ease}
+  .site-header.menu-open .hd-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .site-header.menu-open .hd-burger span:nth-child(2){opacity:0}
+  .site-header.menu-open .hd-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  @media(max-width:940px){
+    .hd-nav{position:absolute; top:100%; left:0; right:0; flex-direction:column; align-items:stretch; gap:0;
+      background:#fff; border-bottom:1px solid var(--line); max-height:0; overflow:hidden;
+      transition:max-height .32s ease; box-shadow:var(--shadow)}
+    .hd-nav a{padding:15px 28px; border-radius:0; border-bottom:1px solid var(--line)}
+    .site-header.menu-open .hd-nav{max-height:440px}
+    .hd-burger{display:flex}
+  }
+  @media(max-width:520px){ .hd-cart span:not(.badge){display:none} .hd-cart{padding:11px 14px} }
+
+  /* =====================================================================
+     HERO  ·  banner cálido con acento script y CTA fucsia
+     ===================================================================== */
+  .hero{position:relative; overflow:hidden;
+    background:linear-gradient(135deg,var(--rose-soft) 0%, #fff 55%, var(--rose-soft2) 100%)}
+  .hero-in{display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center; padding:72px 0 78px}
+  .hero-txt .kicker{margin-bottom:16px}
+  .hero-txt h1{font-weight:800; font-size:clamp(2.3rem,5.6vw,3.7rem); line-height:1.06; letter-spacing:-.015em}
+  .hero-txt h1 em{font-family:'Dancing Script',cursive; font-style:normal; font-weight:700; color:var(--rose); font-size:1.2em; display:inline-block}
+  .hero-txt p{max-width:34em; margin:18px 0 0; color:#6b5f64; font-size:1.1rem}
+  .hero-cta{display:flex; gap:14px; flex-wrap:wrap; margin-top:30px}
+  .hero-art{position:relative; aspect-ratio:1/1; border-radius:50% 50% 46% 46%/ 52% 52% 48% 48%; overflow:hidden;
+    box-shadow:var(--shadow); border:8px solid #fff}
+  .hero-art img{width:100%; height:100%; object-fit:cover}
+  .hero-badge{position:absolute; bottom:14px; left:-10px; background:#fff; border-radius:50px; padding:10px 18px;
+    box-shadow:var(--shadow); display:flex; align-items:center; gap:8px; font-weight:700; font-size:.86rem}
+  .hero-badge .stars{color:var(--gold); letter-spacing:1px}
+  @media(max-width:860px){
+    .hero-in{grid-template-columns:1fr; gap:34px; text-align:center; padding:54px 0 60px}
+    .hero-txt p{margin-left:auto; margin-right:auto}
+    .hero-cta{justify-content:center}
+    .hero-art{max-width:380px; margin:0 auto}
+  }
+
+  /* tira de confianza */
+  .trust{background:#fff; border-bottom:1px solid var(--line)}
+  .trust ul{display:flex; justify-content:center; flex-wrap:wrap; gap:14px 36px; padding:22px 28px}
+  .trust li{display:flex; align-items:center; gap:10px; color:var(--ink); font-size:.86rem; font-weight:500}
+  .trust li svg{width:20px; height:20px; color:var(--rose); flex-shrink:0}
+
+  /* =====================================================================
+     CATEGORÍAS  ·  tarjetas redondeadas con imagen
+     ===================================================================== */
+  .occ-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px}
+  .occ{position:relative; border-radius:var(--r); overflow:hidden; aspect-ratio:3/4; box-shadow:var(--shadow-sm);
+    transition:transform .35s ease, box-shadow .35s ease}
+  .occ:hover{transform:translateY(-6px); box-shadow:var(--shadow)}
+  .occ img{width:100%; height:100%; object-fit:cover; transition:transform .7s ease}
+  .occ:hover img{transform:scale(1.07)}
+  .occ::after{content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(80,20,45,.78), rgba(80,20,45,.05) 60%)}
+  .occ span{position:absolute; left:0; right:0; bottom:16px; z-index:2; text-align:center; color:#fff;
+    font-weight:700; font-size:1.12rem; letter-spacing:.01em}
+  @media(max-width:860px){ .occ-grid{grid-template-columns:repeat(2,1fr)} }
+
+  /* =====================================================================
+     MÁS VENDIDOS (TOP 5)
+     ===================================================================== */
+  .top-show{display:grid; grid-template-columns:1.05fr 1fr; gap:26px; align-items:stretch}
+  .top-add{display:inline-flex; align-items:center; gap:8px; padding:11px 22px; border-radius:50px;
+    background:var(--rose); color:#fff; font-weight:600; font-size:.86rem; box-shadow:var(--shadow-sm);
+    transition:background .2s ease, transform .2s ease}
+  .top-add:hover{background:var(--rose-dk); transform:translateY(-1px)}
+  .top-add.added{background:var(--wa)}
+  .top-add svg{width:15px; height:15px}
+
+  .top-feat{position:relative; display:flex; align-items:center; gap:26px; padding:30px; background:#fff;
+    border-radius:var(--r); box-shadow:var(--shadow); overflow:hidden}
+  .top-feat .ribbon{position:absolute; top:18px; left:18px; z-index:3; background:var(--rose); color:#fff;
+    font-size:.64rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; padding:7px 14px; border-radius:50px}
+  .top-feat .ph{position:relative; flex:0 0 48%; max-width:320px; aspect-ratio:1/1; display:grid; place-items:center; cursor:zoom-in}
+  .top-feat .ph::before{content:""; position:absolute; width:84%; aspect-ratio:1/1; border-radius:50%;
+    background:radial-gradient(circle,var(--rose-soft2),transparent 70%)}
+  .top-feat .ph img{position:relative; max-width:100%; max-height:100%; object-fit:contain;
+    filter:drop-shadow(0 18px 22px rgba(196,45,104,.28)); transition:transform .4s ease}
+  .top-feat:hover .ph img{transform:translateY(-6px) scale(1.03)}
+  .top-feat-info{flex:1}
+  .top-feat-info .n{font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--rose); font-weight:700}
+  .top-feat-info h3{font-weight:700; font-size:1.7rem; line-height:1.08; margin:6px 0 4px}
+  .top-feat-info .price{font-size:1.5rem; color:var(--rose); font-weight:700}
+  .top-feat-info p{color:var(--muted); font-size:.96rem; line-height:1.55; margin:10px 0 18px}
+
+  .top-rest{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
+  .top-item{position:relative; text-align:center; padding:18px 14px 20px; background:#fff; border-radius:var(--r);
+    box-shadow:var(--shadow-sm); transition:transform .3s ease, box-shadow .3s ease}
+  .top-item:hover{transform:translateY(-5px); box-shadow:var(--shadow)}
+  .top-item .ph{position:relative; aspect-ratio:1/1; display:grid; place-items:center; cursor:zoom-in}
+  .top-item .ph img{max-width:100%; max-height:100%; width:auto; object-fit:contain;
+    filter:drop-shadow(0 12px 16px rgba(196,45,104,.2)); transition:transform .35s ease}
+  .top-item:hover .ph img{transform:translateY(-4px) scale(1.05)}
+  .top-item .rank{position:absolute; top:6px; left:6px; z-index:2; width:30px; height:30px; border-radius:50%;
+    display:grid; place-items:center; background:var(--rose); color:#fff; font-weight:700; font-size:.92rem;
+    box-shadow:var(--shadow-sm)}
+  .top-item h4{font-weight:600; font-size:1.08rem; margin:8px 0 2px; line-height:1.2}
+  .top-item .price{color:var(--rose); font-weight:700; font-size:1.05rem}
+  .top-item .top-add{margin-top:10px; padding:8px 16px; font-size:.82rem}
+
+  @media(max-width:880px){
+    .top-show{grid-template-columns:1fr; gap:22px}
+    .top-feat{max-width:560px; margin:0 auto; width:100%}
+  }
+  @media(max-width:520px){
+    .top-feat{flex-direction:column; text-align:center; gap:16px; padding:26px 22px}
+    .top-feat .ph{flex-basis:auto; width:74%}
+    .top-feat .ribbon{top:14px; left:50%; transform:translateX(-50%)}
+  }
+
+  /* =====================================================================
+     CATÁLOGO  ·  filtros pill + tarjetas e-commerce
+     ===================================================================== */
+  .bd-filtros{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:46px}
+  .bd-filtros button{font-size:.84rem; font-weight:600; padding:10px 20px; border-radius:50px;
+    border:1px solid var(--line); color:var(--muted); background:#fff; transition:all .2s ease}
+  .bd-filtros button.is-active{background:var(--rose); color:#fff; border-color:var(--rose)}
+  .bd-filtros button:hover{border-color:var(--rose); color:var(--rose)}
+  .bd-filtros button.is-active:hover{color:#fff}
+
+  .bd-grupo{margin-bottom:60px}
+  .bd-grupo-title{font-weight:700; font-size:1.4rem; color:var(--ink); margin-bottom:24px;
+    display:flex; align-items:center; gap:14px}
+  .bd-grupo-title::after{content:""; flex:1; height:2px; border-radius:2px;
+    background:linear-gradient(90deg,var(--rose-soft2),transparent)}
+  .bd-cats{display:grid; grid-template-columns:repeat(auto-fill,minmax(232px,1fr)); gap:28px 24px}
+
+  .bd-card{position:relative; background:#fff; border-radius:var(--r); overflow:hidden; box-shadow:var(--shadow-sm);
+    display:flex; flex-direction:column; transition:transform .3s ease, box-shadow .3s ease}
+  .bd-card:hover{transform:translateY(-5px); box-shadow:var(--shadow)}
+  .bd-card .ph{display:block; width:100%; padding:0; border:none; font:inherit; color:inherit; cursor:zoom-in;
+    position:relative; aspect-ratio:1/1; overflow:hidden; background:var(--rose-soft)}
+  .bd-card .ph img{width:100%; height:100%; object-fit:cover; transition:transform .7s ease}
+  .bd-card:hover .ph img{transform:scale(1.06)}
+  .bd-card .ph-ver{position:absolute; left:50%; bottom:12px; transform:translate(-50%,8px); background:#fff;
+    color:var(--rose); font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700;
+    padding:7px 14px; border-radius:50px; opacity:0; transition:opacity .25s ease, transform .25s ease;
+    pointer-events:none; box-shadow:var(--shadow-sm)}
+  .bd-card:hover .ph-ver{opacity:1; transform:translate(-50%,0)}
+  .bd-card h4{font-weight:600; font-size:1.05rem; margin:16px 16px 2px; line-height:1.25}
+  .bd-card .bd-desc{color:var(--muted); font-size:.86rem; line-height:1.5; margin:2px 16px 10px;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .bd-card .price{font-size:1.2rem; color:var(--rose); font-weight:700; margin:0 16px}
+  .bd-card .price .consultar{font-size:.96rem; font-style:italic; color:var(--muted); font-weight:500}
+  .bd-card .bd-add{display:flex; align-items:center; justify-content:center; gap:8px; margin:14px 16px 18px;
+    padding:11px; border-radius:50px; background:var(--rose); color:#fff; font-size:.86rem; font-weight:600;
+    transition:background .2s ease}
+  .bd-card .bd-add:hover{background:var(--rose-dk)}
+  .bd-card .bd-add.added{background:var(--wa)}
+  .bd-card .bd-add svg{width:14px; height:14px}
+
+  @media(max-width:540px){
+    .bd-cats{grid-template-columns:repeat(2,1fr); gap:18px 14px}
+    .bd-card h4{font-size:.98rem}
+  }
+
+  /* =====================================================================
+     CÓMO PEDIR
+     ===================================================================== */
+  .pasos{display:grid; grid-template-columns:repeat(3,1fr); gap:30px}
+  .paso{text-align:center; padding:30px 22px; background:#fff; border-radius:var(--r); box-shadow:var(--shadow-sm)}
+  .paso .num{width:66px; height:66px; margin:0 auto 20px; border-radius:50%; display:grid; place-items:center;
+    background:var(--rose-soft); color:var(--rose)}
+  .paso .num svg{width:30px; height:30px}
+  .paso .step{font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; color:var(--rose); font-weight:700}
+  .paso h3{font-weight:700; font-size:1.3rem; margin:6px 0 8px}
+  .paso p{color:var(--muted); font-size:.96rem}
+  .pasos-cta{text-align:center; margin-top:42px}
+  @media(max-width:760px){ .pasos{grid-template-columns:1fr; gap:20px} }
+
+  /* =====================================================================
+     NOSOTROS
+     ===================================================================== */
+  .nos{display:grid; grid-template-columns:1fr 1fr; gap:58px; align-items:center}
+  .nos-art{position:relative}
+  .nos-art .main{border-radius:var(--r); overflow:hidden; box-shadow:var(--shadow)}
+  .nos-art .main img{width:100%; aspect-ratio:5/4; object-fit:cover}
+  .nos-art .inset{position:absolute; right:-18px; bottom:-26px; width:44%; border-radius:var(--r); overflow:hidden;
+    border:6px solid #fff; box-shadow:var(--shadow)}
+  .nos-art .inset img{width:100%; aspect-ratio:1/1; object-fit:cover}
+  .nos-copy h2{font-weight:700; font-size:clamp(1.8rem,4.4vw,2.7rem); margin:12px 0 16px; line-height:1.12}
+  .nos-copy h2 em{font-family:'Dancing Script',cursive; font-style:normal; color:var(--rose); font-size:1.2em}
+  .nos-copy p{color:var(--muted); margin-bottom:14px}
+  .nos-copy .firma{font-family:'Dancing Script',cursive; font-size:2rem; color:var(--rose); margin:4px 0 22px}
+  .nos-stats{display:flex; gap:34px; flex-wrap:wrap}
+  .nos-stat .v{font-weight:700; font-size:1.9rem; color:var(--rose); line-height:1}
+  .nos-stat .l{font-size:.84rem; color:var(--muted)}
+  @media(max-width:760px){
+    .nos{grid-template-columns:1fr; gap:50px}
+    .nos-art{max-width:440px; margin:0 auto}
+  }
+
+  /* =====================================================================
+     RESEÑAS
+     ===================================================================== */
+  .rev-score{text-align:center; margin-bottom:38px}
+  .rev-score strong{font-size:2.8rem; color:var(--rose); line-height:1; font-weight:700}
+  .rev-score .stars{color:var(--gold); font-size:1.2rem; letter-spacing:3px; display:block; margin-top:2px}
+  .rev-score p{color:var(--muted); font-size:.96rem; margin-top:6px}
+  .bd-marquee{position:relative; overflow:hidden;
+    -webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+  .bd-track{display:flex; width:max-content; gap:22px; animation:rev 50s linear infinite}
+  .bd-marquee:hover .bd-track{animation-play-state:paused}
+  @keyframes rev{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .bd-review{flex:0 0 330px; background:#fff; border-radius:var(--r); padding:26px 28px; box-shadow:var(--shadow-sm)}
+  .bd-review .rs{color:var(--gold); letter-spacing:2px; margin-bottom:10px}
+  .bd-review blockquote{font-size:1.04rem; line-height:1.55; margin-bottom:14px; color:var(--ink)}
+  .bd-review figcaption{font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--rose); font-weight:700}
+  @media(max-width:540px){ .bd-review{flex-basis:80vw; max-width:320px} }
+
+  /* =====================================================================
+     DESPACHO
+     ===================================================================== */
+  .avisos{max-width:780px; margin:0 auto; display:grid; gap:14px}
+  .avisos li{display:flex; gap:14px; align-items:flex-start; background:#fff; border-radius:var(--r); padding:18px 22px;
+    box-shadow:var(--shadow-sm)}
+  .avisos .mk{flex-shrink:0; width:24px; height:24px; color:var(--rose); margin-top:3px}
+  .avisos .mk svg{width:100%; height:100%}
+  .avisos li p{color:var(--ink); font-size:.96rem; line-height:1.6}
+  .avisos li strong{color:var(--rose-dk); font-weight:700}
+  .avisos-foot{text-align:center; margin-top:28px; font-family:'Dancing Script',cursive; font-size:1.6rem;
+    line-height:1.4; color:var(--rose)}
+
+  /* =====================================================================
+     FOOTER
+     ===================================================================== */
+  .site-footer{background:#34272e; color:#f3e6ec}
+  .ft-cta{text-align:center; padding:64px 28px 36px}
+  .ft-logo{width:56px; height:56px; margin:0 auto 14px; color:#fff; --logo-center:#34272e;
+    background:var(--rose); border-radius:50%; padding:10px}
+  .ft-cta .kicker{display:block; margin-bottom:12px; color:#f4a3c2}
+  .ft-cta h3{font-family:'Dancing Script',cursive; font-size:clamp(2rem,5vw,3rem); color:#fff; line-height:1.1}
+  .ft-cta .ft-wa{margin-top:24px}
+  .ft-main{display:grid; grid-template-columns:1.1fr .9fr; gap:48px; padding:36px 0 50px; align-items:center}
+  .ft-map{border-radius:var(--r); overflow:hidden; box-shadow:0 18px 40px -22px rgba(0,0,0,.5)}
+  .ft-map iframe{display:block; width:100%; height:260px; border:0}
+  .ft-go{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+  .ft-go a{display:inline-flex; align-items:center; gap:7px; padding:9px 16px; border-radius:50px;
+    border:1px solid rgba(255,255,255,.22); font-size:.85rem; font-weight:600; color:#f3e6ec;
+    transition:background .2s ease, color .2s ease, border-color .2s ease}
+  .ft-go a:hover{background:var(--rose); color:#fff; border-color:var(--rose)}
+  .ft-go a svg{width:16px; height:16px}
+  .ft-info{display:grid; gap:24px}
+  .ft-col h5{font-weight:700; font-size:1.05rem; color:#fff; margin-bottom:8px}
+  .ft-col p, .ft-col a{font-size:.92rem; line-height:1.8; color:rgba(243,230,236,.78)}
+  .ft-col a:hover{color:#f4a3c2}
+  .ft-wa{display:inline-flex; align-items:center; gap:10px; background:var(--wa); color:#fff; font-weight:600;
+    padding:13px 26px; border-radius:50px; transition:background .2s ease, transform .2s ease}
+  .ft-wa:hover{background:var(--wa-dk); transform:translateY(-2px); color:#fff}
+  .ft-wa svg{width:18px; height:18px}
+  .ft-social{display:flex; gap:12px; margin-top:6px}
+  .ft-social a{width:40px; height:40px; border:1px solid rgba(255,255,255,.22); border-radius:50%;
+    display:grid; place-items:center; color:#f3e6ec; transition:all .25s ease}
+  .ft-social a:hover{background:var(--rose); color:#fff; border-color:var(--rose)}
+  .ft-social svg{width:18px; height:18px}
+  .ft-bottom{text-align:center; padding:22px; font-size:.78rem; color:rgba(243,230,236,.6);
+    border-top:1px solid rgba(255,255,255,.1)}
+  @media(max-width:760px){
+    .ft-main{grid-template-columns:1fr; gap:34px; text-align:center}
+    .ft-info{justify-items:center}
+    .ft-go{justify-content:center}
+  }
+
+  /* =====================================================================
+     CARRITO (drawer)
+     ===================================================================== */
+  .cart-overlay{position:fixed; inset:0; background:rgba(52,39,46,.5); backdrop-filter:blur(3px);
+    opacity:0; visibility:hidden; transition:opacity .3s ease, visibility .3s ease; z-index:200}
+  .cart-overlay.open{opacity:1; visibility:visible}
+  .cart{position:fixed; top:0; right:0; width:min(420px,92vw); height:100%; z-index:210; background:#fff; color:var(--ink);
+    display:flex; flex-direction:column; transform:translateX(100%); transition:transform .35s cubic-bezier(.4,0,.2,1);
+    box-shadow:-30px 0 60px -30px rgba(0,0,0,.4)}
+  .cart.open{transform:translateX(0)}
+  .cart-head{display:flex; align-items:center; justify-content:space-between; padding:22px 24px; border-bottom:1px solid var(--line)}
+  .cart-head h3{font-weight:700; font-size:1.3rem; color:var(--rose)}
+  .cart-close{width:38px; height:38px; border-radius:50%; display:grid; place-items:center; font-size:1.5rem; color:var(--muted); transition:background .2s}
+  .cart-close:hover{background:var(--rose-soft)}
+  .cart-items{flex:1; overflow-y:auto; padding:10px 24px}
+  .cart-empty{text-align:center; color:var(--muted); padding:60px 20px; font-size:1.02rem}
+  .ci{display:grid; grid-template-columns:62px 1fr auto; gap:14px; align-items:center; padding:16px 0; border-bottom:1px solid var(--line)}
+  .ci img{width:62px; height:62px; object-fit:cover; border-radius:var(--r-sm)}
+  .ci .nm{font-weight:600; font-size:1rem; line-height:1.2}
+  .ci .pr{color:var(--rose); font-weight:700; font-size:.95rem}
+  .ci .qty{display:flex; align-items:center; gap:10px; margin-top:6px}
+  .ci .qty button{width:26px; height:26px; border-radius:50%; border:1px solid var(--line); color:var(--rose); font-weight:700; display:grid; place-items:center; line-height:1}
+  .ci .qty button:hover{background:var(--rose-soft)}
+  .ci .rm{color:#a5563a; font-size:.8rem; text-decoration:underline; margin-top:6px}
+  .cart-foot{padding:20px 24px 24px; border-top:1px solid var(--line); background:var(--rose-soft)}
+  .cart-total{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px}
+  .cart-total span{font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:600}
+  .cart-total b{font-size:1.7rem; color:var(--rose); font-weight:700}
+  .cart-send{width:100%; display:flex; align-items:center; justify-content:center; gap:10px; padding:15px;
+    border-radius:50px; background:var(--wa); color:#fff; font-weight:600; font-size:1rem; transition:background .2s, transform .2s}
+  .cart-send:hover{background:var(--wa-dk); transform:translateY(-1px)}
+  .cart-send:disabled{background:#d8cdd2; cursor:not-allowed; transform:none}
+  .cart-send svg{width:20px; height:20px}
+  .cart-note{font-size:.8rem; color:var(--muted); text-align:center; margin-top:10px}
+
+  /* =====================================================================
+     MODAL DE DETALLE
+     ===================================================================== */
+  .pd-overlay{position:fixed; inset:0; background:rgba(52,39,46,.52); backdrop-filter:blur(3px);
+    opacity:0; visibility:hidden; transition:opacity .3s ease, visibility .3s ease; z-index:220}
+  .pd-overlay.open{opacity:1; visibility:visible}
+  .pd-modal{position:fixed; z-index:230; top:50%; left:50%; transform:translate(-50%,-48%) scale(.98); opacity:0; visibility:hidden;
+    width:min(940px,94vw); max-height:90vh; background:#fff; color:var(--ink); border-radius:var(--r); overflow:hidden;
+    display:grid; grid-template-columns:1.05fr 1fr; box-shadow:0 40px 90px -40px rgba(0,0,0,.5); transition:opacity .3s ease, transform .3s ease}
+  .pd-modal.open{opacity:1; visibility:visible; transform:translate(-50%,-50%) scale(1)}
+  .pd-stage{position:relative; background:var(--rose-soft); min-height:320px}
+  .pd-stage img{width:100%; height:100%; max-height:90vh; object-fit:cover; display:block}
+  .pd-info{padding:36px; display:flex; flex-direction:column; overflow-y:auto}
+  .pd-cat{font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; color:var(--rose); font-weight:700}
+  .pd-info h3{font-weight:700; font-size:1.8rem; line-height:1.1; margin:10px 0 6px}
+  .pd-price{font-size:1.5rem; color:var(--rose); font-weight:700; margin-bottom:18px}
+  .pd-price .consultar{font-style:italic; color:var(--muted); font-weight:500; font-size:1.1rem}
+  .pd-desc{color:var(--muted); line-height:1.7; font-size:1rem; margin-bottom:24px; flex:1}
+  .pd-add{display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:15px 24px; border-radius:50px;
+    background:var(--rose); color:#fff; font-weight:600; font-size:1rem; transition:background .2s ease, transform .2s ease}
+  .pd-add:hover{background:var(--rose-dk); transform:translateY(-1px)}
+  .pd-add.added{background:var(--wa)}
+  .pd-add svg{width:17px; height:17px}
+  .pd-count{font-size:.68rem; letter-spacing:.1em; color:var(--muted); margin-top:14px; text-align:center; font-weight:600}
+  .pd-close{position:absolute; top:14px; right:16px; z-index:4; width:40px; height:40px; border-radius:50%;
+    background:rgba(255,255,255,.92); color:var(--ink); font-size:1.6rem; line-height:1; display:grid; place-items:center;
+    box-shadow:var(--shadow-sm); transition:background .2s ease}
+  .pd-close:hover{background:#fff}
+  .pd-nav{position:absolute; top:50%; transform:translateY(-50%); z-index:3; width:44px; height:44px; border-radius:50%;
+    background:rgba(255,255,255,.94); color:var(--rose); font-size:1.6rem; line-height:1; display:grid; place-items:center;
+    box-shadow:var(--shadow-sm); transition:background .2s ease, transform .2s ease}
+  .pd-nav:hover{background:#fff; transform:translateY(-50%) scale(1.07)}
+  .pd-prev{left:14px} .pd-next{right:14px}
+  @media(max-width:680px){
+    .pd-modal{grid-template-columns:1fr; max-height:92vh}
+    .pd-stage{min-height:0; max-height:42vh}
+    .pd-stage img{height:42vh}
+    .pd-info{padding:24px 24px 28px}
+    .pd-info h3{font-size:1.6rem}
+  }
+
+  /* reveal */
+  .reveal{opacity:0; transform:translateY(20px); transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1; transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1; transform:none} .bd-track{animation:none}}
+</style>
+</head>
+<body id="top">
+
+<!-- Símbolos SVG reutilizables (logo floral) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo-flor" viewBox="0 0 64 64">
+    <g fill="currentColor">
+      <ellipse cx="32" cy="15" rx="7.5" ry="13"/>
+      <ellipse cx="32" cy="15" rx="7.5" ry="13" transform="rotate(60 32 32)"/>
+      <ellipse cx="32" cy="15" rx="7.5" ry="13" transform="rotate(120 32 32)"/>
+      <ellipse cx="32" cy="15" rx="7.5" ry="13" transform="rotate(180 32 32)"/>
+      <ellipse cx="32" cy="15" rx="7.5" ry="13" transform="rotate(240 32 32)"/>
+      <ellipse cx="32" cy="15" rx="7.5" ry="13" transform="rotate(300 32 32)"/>
+    </g>
+    <circle cx="32" cy="32" r="8" fill="var(--logo-center,#fff)"/>
+  </symbol>
+</svg>
+
+<!-- ══════════════════════ PROMO + HEADER ══════════════════════ -->
+<div class="promo">🌸 <b>Despacho el mismo día</b> en todo Santiago · Pedidos por WhatsApp</div>
+<header class="site-header">
+  <div class="wrap hd-bar">
+    <a class="hd-logo" href="#top">
+      <span class="mark"><svg viewBox="0 0 64 64"><use href="#logo-flor"/></svg></span>
+      <span><b>Jardín de Amor</b><i>Florería · La Cisterna</i></span>
+    </a>
+    <nav class="hd-nav" id="hd-nav">
+      <a href="#top5">Más vendidos</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#recorrido">Cómo pedir</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#resenas">Reseñas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="hd-cart" id="cart-open" type="button" aria-label="Abrir carrito">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 2H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+      <span>Carrito</span><span class="badge" id="cart-badge">0</span>
+    </button>
+    <button class="hd-burger" id="hd-burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="hd-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ══════════════════════ HERO ══════════════════════ -->
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <p class="kicker">Florería artesanal · La Cisterna</p>
+      <h1>Regala flores <em>frescas</em><br>que enamoran</h1>
+      <p>Arreglos hechos a mano con flores frescas y despacho el mismo día en Santiago. Elige, suma al carrito y lo coordinamos por WhatsApp.</p>
+      <div class="hero-cta">
+        <a class="btn btn-solid" href="#catalogo">Ver catálogo</a>
+        <a class="btn btn-ghost" href="#top5">Más vendidos</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="img/ramocoquet_70000-removebg.webp" alt="Ramo de flores frescas" loading="eager" decoding="async">
+      <div class="hero-badge"><span class="stars">★★★★★</span> 4,8 en Google</div>
+    </div>
+  </div>
+</section>
+
+<!-- tira de confianza -->
+<div class="trust">
+  <ul>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg>Flores frescas seleccionadas</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7M5.5 21a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM18.5 21a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/></svg>Despacho el mismo día en Santiago</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>Pedidos fáciles por WhatsApp</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════ CATEGORÍAS ══════════════════════ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">— nuestras categorías —</span>
+      <h2>Encuentra el <em>detalle</em> perfecto</h2>
+    </div>
+    <div class="occ-grid">
+      <a class="occ reveal" href="#catalogo"><img src="img/otros/ramocoquet_70000.webp" alt="Ramos y arreglos" loading="lazy" decoding="async"><span>Ramos</span></a>
+      <a class="occ reveal" href="#catalogo"><img src="img/ramos-eternos/ramopinklovedeluxe_40000.webp" alt="Ramos eternos" loading="lazy" decoding="async"><span>Eternos</span></a>
+      <a class="occ reveal" href="#catalogo"><img src="img/peluches/peluchestich30cm_16000.webp" alt="Peluches" loading="lazy" decoding="async"><span>Peluches</span></a>
+      <a class="occ reveal" href="#catalogo"><img src="img/chocolates/chocolateferrerorocher_12000.webp" alt="Chocolates" loading="lazy" decoding="async"><span>Chocolates</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ MÁS VENDIDOS (TOP 5) ══════════════════════ -->
+<section class="sec sec-soft" id="top5">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">— favoritos —</span>
+      <h2>Los <em>más vendidos</em></h2>
+    </div>
+    <div class="top-show">
+      <article class="top-feat reveal" data-id="img/otros/ramocoquet_70000.webp">
+        <span class="ribbon">★ El más pedido</span>
+        <div class="ph"><img src="img/ramocoquet_70000-removebg.webp" alt="Ramo Coquette" loading="lazy" decoding="async"></div>
+        <div class="top-feat-info">
+          <span class="n">Favorito #1</span>
+          <h3>Ramo Coquette</h3>
+          <div class="price">$70.000</div>
+          <p>Nuestro ramo estrella: rosas rojas con detalle de lazos, el más elegido para sorprender.</p>
+          <button class="top-add" type="button" data-id="img/otros/ramocoquet_70000.webp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Agregar al pedido</button>
+        </div>
+      </article>
+      <div class="top-rest">
+        <article class="top-item reveal" data-id="img/otros/pinkdeluxe_50000.webp">
+          <div class="ph"><span class="rank">2</span><img src="img/pinkdeluxe_50000-removebg.webp" alt="Pink Deluxe" loading="lazy" decoding="async"></div>
+          <h4>Pink Deluxe</h4>
+          <div class="price">$50.000</div>
+          <button class="top-add" type="button" data-id="img/otros/pinkdeluxe_50000.webp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Agregar</button>
+        </article>
+        <article class="top-item reveal" data-id="img/ramos-eternos/ramopinklovedeluxe_40000.webp">
+          <div class="ph"><span class="rank">3</span><img src="img/ramopinklovedeluxe_40000-removebg.webp" alt="Ramo Pink Love Deluxe" loading="lazy" decoding="async"></div>
+          <h4>Pink Love Deluxe</h4>
+          <div class="price">$40.000</div>
+          <button class="top-add" type="button" data-id="img/ramos-eternos/ramopinklovedeluxe_40000.webp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Agregar</button>
+        </article>
+        <article class="top-item reveal" data-id="img/otros/rosasygirasoles_39990.webp">
+          <div class="ph"><span class="rank">4</span><img src="img/rosasygirasoles_39990-removebg.webp" alt="Rosas y Girasoles" loading="lazy" decoding="async"></div>
+          <h4>Rosas y Girasoles</h4>
+          <div class="price">$39.990</div>
+          <button class="top-add" type="button" data-id="img/otros/rosasygirasoles_39990.webp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Agregar</button>
+        </article>
+        <article class="top-item reveal" data-id="img/otros/rosasred_30000.webp">
+          <div class="ph"><span class="rank">5</span><img src="img/rosasred_30000-removebg.webp" alt="Rosas Rojas" loading="lazy" decoding="async"></div>
+          <h4>Rosas Rojas</h4>
+          <div class="price">$30.000</div>
+          <button class="top-add" type="button" data-id="img/otros/rosasred_30000.webp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Agregar</button>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ CATÁLOGO ══════════════════════ -->
+<section class="sec" id="catalogo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">— el catálogo —</span>
+      <h2>Arreglos para <em>cada ocasión</em></h2>
+      <p>Explora por categoría y arma tu pedido. Los precios son referenciales; afinamos los detalles contigo por WhatsApp.</p>
+    </div>
+    <nav class="bd-filtros" id="bd-filtros" aria-label="Filtrar por categoría"></nav>
+    <div id="bd-cats"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════ CÓMO PEDIR ══════════════════════ -->
+<section class="sec sec-soft" id="recorrido">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">— cómo pedir —</span>
+      <h2>Tu pedido en <em>3 pasos</em></h2>
+    </div>
+    <div class="pasos">
+      <div class="paso reveal">
+        <div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
+        <span class="step">Paso 01</span>
+        <h3>Nos escribes</h3>
+        <p>Eliges tus arreglos, los sumas al carrito y nos cuentas la ocasión por WhatsApp.</p>
+      </div>
+      <div class="paso reveal">
+        <div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></div>
+        <span class="step">Paso 02</span>
+        <h3>Lo creamos</h3>
+        <p>Armamos todo a mano con flores frescas y te confirmamos cómo va quedando.</p>
+      </div>
+      <div class="paso reveal">
+        <div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7M5.5 21a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM18.5 21a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/></svg></div>
+        <span class="step">Paso 03</span>
+        <h3>Lo entregamos</h3>
+        <p>Delivery el mismo día en todo Santiago, en la hora que coordinemos contigo.</p>
+      </div>
+    </div>
+    <div class="pasos-cta reveal">
+      <a class="btn btn-solid" href="#catalogo">Empezar mi pedido →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ NOSOTROS ══════════════════════ -->
+<section class="sec" id="nosotros">
+  <div class="wrap nos">
+    <div class="nos-art reveal">
+      <div class="main"><img src="img/nosotros-floreria.webp" alt="Fachada de la florería con ramos y arreglos a la venta" loading="lazy" decoding="async"></div>
+      <div class="inset"><img src="img/atelier.webp" alt="Preparando flores a mano en el taller" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="nos-copy reveal">
+      <span class="kicker">Nuestra historia</span>
+      <h2>Cada ramo <em>cuenta una historia</em></h2>
+      <p>Jardín de Amor nació en La Cisterna con una idea simple: que cada arreglo tenga sentido. Atendemos personalmente cada pedido, elegimos flores frescas y armamos todo a mano.</p>
+      <p>Nos escribes por WhatsApp, conversamos lo que necesitas y lo dejamos listo. Así de cercano.</p>
+      <div class="firma">Jardín de Amor</div>
+      <div class="nos-stats">
+        <div class="nos-stat"><div class="v">4,8★</div><div class="l">en Google</div></div>
+        <div class="nos-stat"><div class="v">+50</div><div class="l">reseñas reales</div></div>
+        <div class="nos-stat"><div class="v">13 h</div><div class="l">abiertos al día</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ RESEÑAS ══════════════════════ -->
+<section class="sec sec-soft" id="resenas">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">— lo que dicen —</span>
+      <h2>Clientes que <em>vuelven</em></h2>
+    </div>
+    <div class="rev-score reveal">
+      <strong>4,8</strong>
+      <span class="stars">★★★★★</span>
+      <p>Promedio de <b>26 opiniones</b> reales de clientes</p>
+    </div>
+    <div class="bd-marquee reveal">
+      <div class="bd-track" id="bd-track">
+        <figure class="bd-review"><div class="rs">★★★★★</div><blockquote>Preciosos arreglos florales, buenos precios y excelente atención.</blockquote><figcaption>Juan José Sánchez</figcaption></figure>
+        <figure class="bd-review"><div class="rs">★★★★★</div><blockquote>Excelente lugar, atendido por sus dueños. Cordiales y empáticos.</blockquote><figcaption>Marianela González</figcaption></figure>
+        <figure class="bd-review"><div class="rs">★★★★★</div><blockquote>Muy buen servicio, súper dedicados. La entrega ultra puntual.</blockquote><figcaption>Rodrigo Saavedra</figcaption></figure>
+        <figure class="bd-review"><div class="rs">★★★★★</div><blockquote>Excelente atención, flores muy frescas y precios accesibles.</blockquote><figcaption>Jaime Sterling</figcaption></figure>
+        <figure class="bd-review"><div class="rs">★★★★★</div><blockquote>Los precios son bastante accesibles y la atención muy cordial.</blockquote><figcaption>Vicente Silva</figcaption></figure>
+        <figure class="bd-review"><div class="rs">★★★★★</div><blockquote>Atención muy preocupada de la dueña. Buenas flores frescas.</blockquote><figcaption>Osvaldo Berríos</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ DESPACHO ══════════════════════ -->
+<section class="sec" id="despacho">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">— bueno saber —</span>
+      <h2>Información de <em>despacho</em></h2>
+    </div>
+    <ul class="avisos reveal">
+      <li><span class="mk"><svg viewBox="0 0 64 64"><use href="#logo-flor"/></svg></span>
+        <p>Los despachos fuera de la comuna de La Cisterna serán hasta las 6:00 pm (luego de esa hora será enviado por aplicación de delivery).</p></li>
+      <li><span class="mk"><svg viewBox="0 0 64 64"><use href="#logo-flor"/></svg></span>
+        <p>Se esperará solo 10 minutos para la entrega, pasado ese tiempo nos retiraremos y no hay <strong>REEMBOLSO</strong>!!</p></li>
+      <li><span class="mk"><svg viewBox="0 0 64 64"><use href="#logo-flor"/></svg></span>
+        <p>Horario de atención al WhatsApp o Instagram es de 8:00 am hasta las 9:00 pm (horario en la tienda física es de lunes a domingo 8:30 am hasta las 10:00 pm).</p></li>
+      <li><span class="mk"><svg viewBox="0 0 64 64"><use href="#logo-flor"/></svg></span>
+        <p>La tarifa de envío en horario pico tendrá un mayor costo.</p></li>
+    </ul>
+    <p class="avisos-foot reveal">Estas medidas son adoptadas por situaciones pasadas!!! Gracias por su comprensión!!</p>
+  </div>
+</section>
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer class="site-footer" id="contacto">
+  <div class="ft-cta">
+    <div class="ft-logo"><svg viewBox="0 0 64 64"><use href="#logo-flor"/></svg></div>
+    <span class="kicker">Jardín de Amor</span>
+    <h3>Hagamos algo hermoso, juntos</h3>
+    <div><a class="ft-wa" id="ft-wa" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.157 5.335 5.493 0 12.05 0a11.82 11.82 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg>Escríbenos por WhatsApp</a></div>
+  </div>
+  <div class="wrap ft-main">
+    <div class="ft-mapcol">
+      <div class="ft-map">
+        <iframe title="Mapa · Jardín de Amor" src="https://www.google.com/maps?q=Pedro%20Aguirre%20Cerda%201229%2C%20La%20Cisterna%2C%20Santiago&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="ft-go">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Pedro+Aguirre+Cerda+1229%2C+La+Cisterna%2C+Santiago" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-7.5 7-12a7 7 0 0 0-14 0c0 4.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Google Maps
+        </a>
+        <a href="https://waze.com/ul?q=Pedro%20Aguirre%20Cerda%201229%2C%20La%20Cisterna%2C%20Santiago&navigate=yes" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11l18-8-8 18-2-8-8-2z" stroke-linejoin="round"/></svg>Waze
+        </a>
+      </div>
+    </div>
+    <div class="ft-info">
+      <div class="ft-col">
+        <h5>Visítanos</h5>
+        <p>Pedro Aguirre Cerda 1229 · La Cisterna, Santiago<br>Todos los días · 9:00 – 22:00 h</p>
+      </div>
+      <div class="ft-col">
+        <h5>Síguenos</h5>
+        <div class="ft-social">
+          <a href="https://instagram.com/floreria_jardin_de_amor" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" id="ft-wa-ico" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21l1.7-5A8 8 0 1 1 8 19.3z" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ft-bottom">© <span id="ft-year"></span> Jardín de Amor · Florería artesanal en La Cisterna · Hecho con flores y cariño.</div>
+</footer>
+
+<!-- ══════════════════════ CARRITO (drawer) ══════════════════════ -->
+<div class="cart-overlay" id="cart-overlay"></div>
+<aside class="cart" id="cart" aria-label="Carrito de pedido">
+  <div class="cart-head">
+    <h3>Tu pedido</h3>
+    <button class="cart-close" id="cart-close" type="button" aria-label="Cerrar">&times;</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <p class="cart-empty">Aún no agregas productos.<br>Explora el catálogo y súmalos aquí. 🌸</p>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Total estimado</span><b id="cart-total">$0</b></div>
+    <button class="cart-send" id="cart-send" type="button" disabled>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.157 5.335 5.493 0 12.05 0a11.82 11.82 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg>
+      Enviar pedido por WhatsApp
+    </button>
+    <p class="cart-note">Te llevamos directo al chat con el pedido listo.</p>
+  </div>
+</aside>
+
+<!-- ══════════════════════ MODAL DE DETALLE ══════════════════════ -->
+<div class="pd-overlay" id="pd-overlay"></div>
+<div class="pd-modal" id="pd-modal" role="dialog" aria-modal="true" aria-label="Detalle del producto">
+  <div class="pd-stage">
+    <img id="pd-img" src="" alt="">
+    <button class="pd-nav pd-prev" id="pd-prev" type="button" aria-label="Imagen anterior">&#8249;</button>
+    <button class="pd-nav pd-next" id="pd-next" type="button" aria-label="Imagen siguiente">&#8250;</button>
+  </div>
+  <div class="pd-info">
+    <button class="pd-close" id="pd-close" type="button" aria-label="Cerrar">&times;</button>
+    <span class="pd-cat" id="pd-cat"></span>
+    <h3 id="pd-name"></h3>
+    <div class="pd-price" id="pd-price"></div>
+    <p class="pd-desc" id="pd-desc"></p>
+    <button class="pd-add" id="pd-add" type="button" data-id="">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Agregar al pedido
+    </button>
+    <span class="pd-count" id="pd-count"></span>
+  </div>
+</div>
+
+<!-- Datos del catálogo (misma fuente que el sitio principal) -->
+<script src="js/products.js"></script>
+<script>
+(function(){
+  var wa = window.WHATSAPP || '56950306560';
+  var base = 'https://wa.me/' + wa + '?text=';
+  function waLink(txt){ return base + encodeURIComponent(txt); }
+  function pesos(n){ return '$' + n.toLocaleString('es-CL'); }
+
+  var hello = waLink('Hola! Quiero ver opciones y precios de la florería 🌸');
+  ['ft-wa','ft-wa-ico'].forEach(function(id){ var el = document.getElementById(id); if (el) el.href = hello; });
+  var y = document.getElementById('ft-year'); if (y) y.textContent = new Date().getFullYear();
+
+  // --- Menú móvil (hamburguesa) ---
+  var header = document.querySelector('.site-header');
+  var burger = document.getElementById('hd-burger');
+  if (header && burger){
+    burger.addEventListener('click', function(){
+      var open = header.classList.toggle('menu-open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    header.querySelectorAll('.hd-nav a').forEach(function(a){
+      a.addEventListener('click', function(){
+        header.classList.remove('menu-open');
+        burger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // --- Parseo de productos ---
+  function parse(carpeta, file){
+    var b = file.replace(/\.[a-z0-9]+$/i, '');
+    var us = b.lastIndexOf('_');
+    var raw = us >= 0 ? b.slice(us + 1) : '';
+    var precio = /^\d+$/.test(raw) ? parseInt(raw, 10) : null;
+    return { precio: precio, img: carpeta + file };
+  }
+
+  var cont = document.getElementById('bd-cats');
+  var elFiltros = document.getElementById('bd-filtros');
+  var cats = Array.isArray(window.CATALOGO) ? window.CATALOGO : [];
+  var productos = {};
+  var orden = [];
+  var rendered = [];
+  var html = '';
+
+  cats.forEach(function(cat){
+    var arr = cat.archivos || [];
+    if (!arr.length) return;
+    rendered.push({ id: cat.id, titulo: cat.titulo, n: arr.length });
+    html += '<section class="bd-grupo reveal" data-cat="' + cat.id + '"><h3 class="bd-grupo-title">' + cat.titulo + '</h3><div class="bd-cats">';
+    arr.forEach(function(item){
+      var file = typeof item === 'string' ? item : item.archivo;
+      var nombre = (item && item.nombre) ? item.nombre : file.replace(/_.*$/, '');
+      var p = parse(cat.carpeta, file);
+      var id = cat.carpeta + file;
+      var desc = (item && item.desc) ? item.desc : (cat.desc || 'Arreglo hecho a mano con flores frescas. Personalízalo con nosotros por WhatsApp.');
+      productos[id] = { nombre: nombre, precio: p.precio, img: p.img, desc: desc, catTitulo: cat.titulo };
+      orden.push(id);
+      var precioHtml = p.precio !== null ? pesos(p.precio) : '<span class="consultar">Consultar</span>';
+      html += '<article class="bd-card" data-id="' + id + '">' +
+                '<button class="ph" type="button" data-act="ver" aria-label="Ver detalle de ' + nombre + '">' +
+                  '<img src="' + p.img + '" alt="' + nombre + '" loading="lazy" decoding="async">' +
+                  '<span class="ph-ver">Ver detalle</span>' +
+                '</button>' +
+                '<h4>' + nombre + '</h4>' +
+                '<p class="bd-desc">' + desc + '</p>' +
+                '<div class="price">' + precioHtml + '</div>' +
+                '<button class="bd-add" type="button" data-id="' + id + '">' +
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Agregar' +
+                '</button>' +
+              '</article>';
+    });
+    html += '</div></section>';
+  });
+  if (cont) cont.innerHTML = html;
+
+  // --- Filtros ---
+  if (elFiltros && rendered.length > 1) {
+    var total = rendered.reduce(function(s, c){ return s + c.n; }, 0);
+    var chips = '<button class="is-active" data-f="todos">Todos · ' + total + '</button>';
+    rendered.forEach(function(c){ chips += '<button data-f="' + c.id + '">' + c.titulo + ' · ' + c.n + '</button>'; });
+    elFiltros.innerHTML = chips;
+    var grupos = cont.querySelectorAll('.bd-grupo');
+    elFiltros.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b) return;
+      var f = b.getAttribute('data-f');
+      elFiltros.querySelectorAll('button').forEach(function(x){ x.classList.toggle('is-active', x === b); });
+      grupos.forEach(function(g){ g.style.display = (f === 'todos' || g.getAttribute('data-cat') === f) ? '' : 'none'; });
+    });
+  }
+
+  // =====================================================================
+  //  CARRITO
+  // =====================================================================
+  var carrito = [];
+  var CART_KEY = 'jda3-cart';
+  try { var d = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); if (Array.isArray(d)) carrito = d.filter(function(it){ return it && productos[it.id] && it.qty > 0; }); } catch(e){}
+  function save(){ try { localStorage.setItem(CART_KEY, JSON.stringify(carrito)); } catch(e){} }
+  function find(id){ for (var i=0;i<carrito.length;i++) if (carrito[i].id === id) return carrito[i]; return null; }
+
+  var elCart = document.getElementById('cart');
+  var elOverlay = document.getElementById('cart-overlay');
+  var elItems = document.getElementById('cart-items');
+  var elTotal = document.getElementById('cart-total');
+  var elSend = document.getElementById('cart-send');
+  var elBadge = document.getElementById('cart-badge');
+  var btnCartOpen = document.getElementById('cart-open');
+
+  function openCart(){ elCart.classList.add('open'); elOverlay.classList.add('open'); }
+  function closeCart(){ elCart.classList.remove('open'); elOverlay.classList.remove('open'); }
+  btnCartOpen.addEventListener('click', openCart);
+  document.getElementById('cart-close').addEventListener('click', closeCart);
+  elOverlay.addEventListener('click', closeCart);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeCart(); });
+
+  function totals(){
+    var n=0, sum=0, hayConsultar=false;
+    carrito.forEach(function(it){ var p=productos[it.id]; if(!p) return; n+=it.qty; if(p.precio!==null) sum+=p.precio*it.qty; else hayConsultar=true; });
+    return { n:n, sum:sum, hayConsultar:hayConsultar };
+  }
+
+  function render(){
+    save();
+    var t = totals();
+    elBadge.textContent = t.n;
+    btnCartOpen.classList.toggle('has', t.n > 0);
+    elTotal.textContent = pesos(t.sum) + (t.hayConsultar ? ' +' : '');
+    elSend.disabled = t.n === 0;
+
+    if (!carrito.length){
+      elItems.innerHTML = '<p class="cart-empty">Aún no agregas productos.<br>Explora el catálogo y súmalos aquí. 🌸</p>';
+      return;
+    }
+    var h = '';
+    carrito.forEach(function(it){
+      var p = productos[it.id]; if (!p) return;
+      var pr = p.precio !== null ? pesos(p.precio * it.qty) : 'Consultar';
+      h += '<div class="ci" data-id="' + it.id + '">' +
+             '<img src="' + p.img + '" alt="' + p.nombre + '">' +
+             '<div><div class="nm">' + p.nombre + '</div><div class="pr">' + pr + '</div>' +
+               '<div class="qty"><button type="button" data-act="dec">−</button><span>' + it.qty + '</span><button type="button" data-act="inc">+</button></div>' +
+             '</div>' +
+             '<button class="rm" type="button" data-act="rm">Quitar</button>' +
+           '</div>';
+    });
+    elItems.innerHTML = h;
+  }
+
+  function add(id){
+    var it = find(id);
+    if (it) it.qty++; else carrito.push({ id: id, qty: 1 });
+    render();
+  }
+
+  function flash(b){
+    b.classList.add('added');
+    var prev = b.innerHTML;
+    b.innerHTML = '✓ Agregado';
+    setTimeout(function(){ b.classList.remove('added'); b.innerHTML = prev; }, 1100);
+  }
+
+  cont.addEventListener('click', function(e){
+    var addBtn = e.target.closest('.bd-add');
+    if (addBtn){ add(addBtn.getAttribute('data-id')); flash(addBtn); return; }
+    var ph = e.target.closest('.ph');
+    if (ph){ var card = ph.closest('.bd-card'); if (card) openDetail(card.getAttribute('data-id')); }
+  });
+
+  var topShow = document.querySelector('.top-show');
+  if (topShow){
+    topShow.addEventListener('click', function(e){
+      var addBtn = e.target.closest('.top-add');
+      if (addBtn){ add(addBtn.getAttribute('data-id')); flash(addBtn); return; }
+      var item = e.target.closest('.top-item, .top-feat');
+      if (item && e.target.closest('.ph')) openDetail(item.getAttribute('data-id'));
+    });
+  }
+
+  elItems.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    var row = e.target.closest('.ci'); if (!row) return;
+    var id = row.getAttribute('data-id');
+    var it = find(id); if (!it) return;
+    var act = b.getAttribute('data-act');
+    if (act === 'inc') it.qty++;
+    else if (act === 'dec'){ it.qty--; if (it.qty <= 0) carrito = carrito.filter(function(x){ return x.id !== id; }); }
+    else if (act === 'rm') carrito = carrito.filter(function(x){ return x.id !== id; });
+    render();
+  });
+
+  elSend.addEventListener('click', function(){
+    var t = totals(); if (!t.n) return;
+    var lineas = carrito.map(function(it){
+      var p = productos[it.id]; if (!p) return '';
+      var pr = p.precio !== null ? pesos(p.precio * it.qty) : 'a confirmar';
+      return '• ' + it.qty + '× ' + p.nombre + ' — ' + pr;
+    }).filter(Boolean);
+    var msg = 'Hola Jardín de Amor! 🌸 Quiero hacer este pedido:\n\n' + lineas.join('\n') +
+              '\n\nTotal estimado: ' + pesos(t.sum) + (t.hayConsultar ? ' (+ productos a confirmar)' : '') +
+              '\n\n¿Me ayudan a coordinarlo?';
+    window.open(waLink(msg), '_blank', 'noopener');
+  });
+
+  render();
+
+  // =====================================================================
+  //  DETALLE DEL PRODUCTO (modal con navegación entre imágenes)
+  // =====================================================================
+  var pdOverlay = document.getElementById('pd-overlay');
+  var pdModal   = document.getElementById('pd-modal');
+  var pdImg     = document.getElementById('pd-img');
+  var pdCat     = document.getElementById('pd-cat');
+  var pdName    = document.getElementById('pd-name');
+  var pdPrice   = document.getElementById('pd-price');
+  var pdDesc    = document.getElementById('pd-desc');
+  var pdCount   = document.getElementById('pd-count');
+  var pdAdd     = document.getElementById('pd-add');
+  var pdList = [], pdIdx = 0;
+
+  function visibleList(){
+    return orden.filter(function(id){
+      var c = cont.querySelector('.bd-card[data-id="' + id + '"]');
+      var g = c && c.closest('.bd-grupo');
+      return g && g.style.display !== 'none';
+    });
+  }
+  function showDetail(){
+    var id = pdList[pdIdx]; var p = productos[id]; if (!p) return;
+    pdImg.src = p.img; pdImg.alt = p.nombre;
+    pdCat.textContent = p.catTitulo || '';
+    pdName.textContent = p.nombre;
+    pdPrice.innerHTML = p.precio !== null ? pesos(p.precio) : '<span class="consultar">Consultar</span>';
+    pdDesc.textContent = p.desc || '';
+    pdCount.textContent = (pdIdx + 1) + ' / ' + pdList.length;
+    pdAdd.setAttribute('data-id', id);
+  }
+  function openDetail(id){
+    pdList = visibleList();
+    pdIdx = pdList.indexOf(id);
+    if (pdIdx < 0){ pdList = orden.slice(); pdIdx = pdList.indexOf(id); }
+    if (pdIdx < 0) return;
+    showDetail();
+    pdOverlay.classList.add('open'); pdModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDetail(){
+    pdOverlay.classList.remove('open'); pdModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function pdGo(d){ if (!pdList.length) return; pdIdx = (pdIdx + d + pdList.length) % pdList.length; showDetail(); }
+
+  document.getElementById('pd-prev').addEventListener('click', function(){ pdGo(-1); });
+  document.getElementById('pd-next').addEventListener('click', function(){ pdGo(1); });
+  document.getElementById('pd-close').addEventListener('click', closeDetail);
+  pdOverlay.addEventListener('click', closeDetail);
+  pdAdd.addEventListener('click', function(){ add(pdAdd.getAttribute('data-id')); flash(pdAdd); });
+  document.addEventListener('keydown', function(e){
+    if (!pdModal.classList.contains('open')) return;
+    if (e.key === 'Escape') closeDetail();
+    else if (e.key === 'ArrowRight') pdGo(1);
+    else if (e.key === 'ArrowLeft') pdGo(-1);
+  });
+
+  // =====================================================================
+  //  REVEAL al hacer scroll
+  // =====================================================================
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold:0.12, rootMargin:'0px 0px -6% 0px' });
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>

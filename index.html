@@ -137,23 +137,7 @@
   .site-body .bg-deco svg{color:var(--terra)}
   .bd-wrap{max-width:1080px; margin:0 auto; padding:0 28px}
 
-  /* franjas de rosas que recorren todo el largo de la página (capa en .site-body) */
   #catalogo{position:relative}
-  #catalogo > .bd-sec-head, #catalogo > .bd-filtros, #catalogo > #bd-cats{position:relative; z-index:2}
-  /* la capa decorativa ocupa todo el ancho de la ventana (full-bleed),
-     así las franjas se pegan a los bordes de la pantalla, no al contenido */
-  .cat-deco{position:absolute; top:0; bottom:0; left:50%; width:100vw; transform:translateX(-50%);
-    z-index:0; pointer-events:none; overflow:hidden}
-  .cat-strip{position:absolute; top:0; bottom:0; width:clamp(72px,9vw,132px); opacity:.38;
-    filter:blur(1.4px);
-    background:url("img/roses_lateral.webp") top center / 100% auto repeat-y}
-  .cat-strip.left{left:0;
-    -webkit-mask:linear-gradient(90deg,#000 6%,transparent 90%); mask:linear-gradient(90deg,#000 6%,transparent 90%)}
-  .cat-strip.right{right:0; transform:scaleX(-1);
-    -webkit-mask:linear-gradient(90deg,#000 6%,transparent 90%); mask:linear-gradient(90deg,#000 6%,transparent 90%)}
-  @media(max-width:560px){
-    .cat-strip{width:54px; opacity:.28}
-  }
 
   .bd-hero{text-align:center; padding:84px 28px 56px}
   .bd-kicker{font-family:'Space Mono',monospace; font-size:.7rem; letter-spacing:.36em; text-transform:uppercase; color:var(--terra); margin-bottom:22px}
@@ -577,12 +561,6 @@
     <svg style="top:1900px;left:1%;width:170px;height:170px;transform:rotate(30deg)"><use href="#ic-tallo"/></svg>
     <svg style="top:2500px;right:-30px;width:200px;height:200px;transform:rotate(-18deg)"><use href="#ic-hoja"/></svg>
     <svg style="top:3100px;left:-30px;width:160px;height:160px;transform:rotate(12deg)"><use href="#logo-flor"/></svg>
-  </div>
-
-  <!-- franjas de rosas que recorren todo el largo de la página -->
-  <div class="cat-deco" aria-hidden="true">
-    <span class="cat-strip left"></span>
-    <span class="cat-strip right"></span>
   </div>
 
   <section class="bd-hero">
