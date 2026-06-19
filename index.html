@@ -22,10 +22,13 @@
 <meta name="twitter:description" content="Arreglos hechos a mano, flores frescas y pedidos por WhatsApp.">
 <meta name="twitter:image" content="img/og-image.jpg">
 
-<!-- Fuentes: cada zona usa su propia familia -->
+<!-- Precarga del fondo above-the-fold (acelera el primer pintado) -->
+<link rel="preload" as="image" href="img/margaritabackground.webp" fetchpriority="high">
+
+<!-- Fuentes: cada zona usa su propia familia (solo los pesos realmente usados) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=EB+Garamond:ital@0;1&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Space+Mono:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=EB+Garamond:ital@0;1&family=Playfair+Display:ital,wght@0,500;1,500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 
 <style>
   /* =====================================================================
@@ -133,6 +136,11 @@
       linear-gradient(rgba(246,239,228,.90), rgba(246,239,228,.93)),
       url("img/margaritabackground.webp") center top / cover no-repeat fixed;
     font-family:'EB Garamond',serif; font-size:1.12rem; line-height:1.7; padding:0 0 20px;
+  }
+  /* el fondo fijo (parallax) es costoso de repintar al hacer scroll;
+     se mantiene en desktop pero se desactiva donde más pesa */
+  @media(max-width:760px), (prefers-reduced-motion:reduce){
+    .site-body{background-attachment:scroll}
   }
   .site-body .bg-deco svg{color:var(--terra)}
   .bd-wrap{max-width:1080px; margin:0 auto; padding:0 28px}
@@ -580,7 +588,7 @@
       <!-- Destacado #1 -->
       <article class="top-feat reveal" data-id="img/otros/ramocoquet_70000.webp">
         <span class="ribbon">★ El más pedido</span>
-        <div class="ph"><img src="img/ramocoquet_70000-removebg.webp" alt="Ramo Coquette" loading="lazy" decoding="async"></div>
+        <div class="ph"><img src="img/ramocoquet_70000-removebg.webp" alt="Ramo Coquette" fetchpriority="high" decoding="async" width="300" height="300"></div>
         <div class="top-feat-info">
           <span class="n">Favorito #1</span>
           <h3>Ramo Coquette</h3>
