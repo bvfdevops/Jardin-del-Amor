@@ -443,6 +443,10 @@
   .cart-send:disabled{background:#c3b8a8; cursor:not-allowed; transform:none}
   .cart-send svg{width:20px; height:20px}
   .cart-note{font-size:.82rem; color:#8a7866; text-align:center; margin-top:10px}
+  .cart-fields{display:flex; flex-direction:column; gap:8px; margin-bottom:16px}
+  .cart-fields input{width:100%; padding:11px 13px; border:1px solid #e0d2bd; background:#fff; border-radius:8px; font:inherit; font-size:.92rem; color:#5a4a3a}
+  .cart-fields input:focus{outline:none; border-color:#1f7d46}
+  .cart-fields input::placeholder{color:#a8957f}
 
   /* =====================================================================
      MODAL DE DETALLE DEL PRODUCTO
@@ -807,6 +811,10 @@
     <p class="cart-empty">Aún no agregas productos.<br>Explora el catálogo y súmalos aquí. 🌸</p>
   </div>
   <div class="cart-foot">
+    <div class="cart-fields">
+      <input type="text" id="cart-name" placeholder="Tu nombre (opcional)" autocomplete="name">
+      <input type="text" id="cart-occasion" placeholder="¿Para qué ocasión? (opcional)">
+    </div>
     <div class="cart-total"><span>Total estimado</span><b id="cart-total">$0</b></div>
     <button class="cart-send" id="cart-send" type="button" disabled>
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.157 5.335 5.493 0 12.05 0a11.82 11.82 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg>
@@ -847,7 +855,7 @@
   function pesos(n){ return '$' + n.toLocaleString('es-CL'); }
 
   // enlaces simples de WhatsApp
-  var hello = waLink('Hola! Quiero ver opciones y precios de la florería 🌸');
+  var hello = waLink('Hola! Quiero ver opciones y precios de la florería.');
   ['ft-wa','ft-wa-ico'].forEach(function(id){ var el = document.getElementById(id); if (el) el.href = hello; });
   var y = document.getElementById('ft-year'); if (y) y.textContent = new Date().getFullYear();
 
@@ -1042,7 +1050,15 @@
       var pr = p.precio !== null ? pesos(p.precio * it.qty) : 'a confirmar';
       return '• ' + it.qty + '× ' + p.nombre + ' — ' + pr;
     }).filter(Boolean);
-    var msg = 'Hola Jardín de Amor! 🌸 Quiero hacer este pedido:\n\n' + lineas.join('\n') +
+    var nombre = document.getElementById('cart-name');
+    nombre = nombre && nombre.value ? nombre.value.trim() : '';
+    var ocasion = document.getElementById('cart-occasion');
+    ocasion = ocasion && ocasion.value ? ocasion.value.trim() : '';
+    var saludo = nombre
+      ? 'Hola Jardín de Amor! Soy ' + nombre + ' y quiero hacer este pedido:'
+      : 'Hola Jardín de Amor! Quiero hacer este pedido:';
+    var msg = saludo + '\n\n' + lineas.join('\n') +
+              (ocasion ? '\n\nOcasión: ' + ocasion : '') +
               '\n\nTotal estimado: ' + pesos(t.sum) + (t.hayConsultar ? ' (+ productos a confirmar)' : '') +
               '\n\n¿Me ayudan a coordinarlo?';
     window.open(waLink(msg), '_blank', 'noopener');
